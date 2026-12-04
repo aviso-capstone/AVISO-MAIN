@@ -1,0 +1,99 @@
+[
+  {
+    "split": "a",
+    "bandwidth_m": 50,
+    "train_days": [
+      "2026-10-11",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-11-06",
+      "2026-11-07",
+      "2026-11-15"
+    ],
+    "test_days": [
+      "2026-11-17",
+      "2026-11-18"
+    ],
+    "train_saves": 476,
+    "train_hazards": 215,
+    "road_squares": 2085,
+    "high_risk_squares": 208,
+    "cutoff": 1.188,
+    "covered_squares": 272,
+    "chance": 0.13045563549160671,
+    "test_saves": 352,
+    "test_hazards": 320,
+    "all": {
+      "hits": 30,
+      "total": 82,
+      "rate": 0.36585365853658536,
+      "lift": 2.8044296987087516,
+      "by_type": {
+        "Pothole": "19/60",
+        "Road Excavation": "3/7",
+        "Road Barrier": "8/15"
+      }
+    },
+    "new": {
+      "hits": 14,
+      "total": 61,
+      "rate": 0.22950819672131148,
+      "lift": 1.759281581485053,
+      "by_type": {
+        "Pothole": "13/52",
+        "Road Excavation": "1/5",
+        "Road Barrier": "0/4"
+      }
+    }
+  },
+  {
+    "split": "b",
+    "bandwidth_m": 50,
+    "train_days": [
+      "2026-10-11",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-11-06",
+      "2026-11-07",
+      "2026-11-15",
+      "2026-11-17",
+      "2026-11-18"
+    ],
+    "test_days": [
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21"
+    ],
+    "train_saves": 828,
+    "train_hazards": 511,
+    "road_squares": 3450,
+    "high_risk_squares": 345,
+    "cutoff": 1.392,
+    "covered_squares": 446,
+    "chance": 0.12927536231884057,
+    "test_saves": 103,
+    "test_hazards": 96,
+    "all": {
+      "hits": 21,
+      "total": 77,
+      "rate": 0.2727272727272727,
+      "lift": 2.1096616388096208,
+      "by_type": {
+        "Pothole": "10/45",
+        "Road Excavation": "7/23",
+        "Road Barrier": "4/9"
+      }
+    },
+    "new": {
+      "hits": 10,
+      "total": 51,
+      "rate": 0.19607843137254902,
+      "lift": 1.5167501978369824,
+      "by_type": {
+        "Pothole": "9/37",
+        "Road Excavation": "0/11",
+        "Road Barrier": "1/3"
+      }
+    }
+  }
+]
