@@ -1,12 +1,25 @@
 {
   "name": "aviso-risk-params",
-  "version": "2026-11-19",
-  "method": "kernel density: score = ln(1 + sum(w * exp(-d^2 / (2 * h^2)))), w = 1 + ln(times_seen), only hazards within 3 * h",
+  "version": "2026-12-05",
+  "method": "kernel density on ridden road squares: score = ln(1 + sum(w * exp(-d^2 / (2 * h^2)))), w = 1 + ln(times_seen), hazards within 3 * h",
+  "cell_m": 25,
   "bandwidth_m": 50,
-  "threshold": 0.8942,
+  "reach_m": 150,
+  "flag_top_pct": 10,
+  "high_risk_cutoff": 1.413,
+  "high_risk_note": "a road square is high-risk when its score is at least high_risk_cutoff (top 10% of road squares)",
+  "lowest_score_in_file": 0.0,
+  "road_squares": 3787,
+  "high_risk_squares": 378,
+  "group_radius_m": {
+    "Pothole": 10,
+    "Road Excavation": 25,
+    "Road Barrier": 30
+  },
   "trained_on": {
-    "saves": 828,
-    "hazards": 511,
+    "saves": 931,
+    "hazards": 580,
+    "rides": 117,
     "days": [
       "2026-10-11",
       "2026-10-12",
@@ -15,7 +28,9 @@
       "2026-11-07",
       "2026-11-15",
       "2026-11-17",
-      "2026-11-18"
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-21"
     ]
   }
 }
