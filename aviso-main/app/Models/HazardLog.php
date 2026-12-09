@@ -38,6 +38,9 @@ class HazardLog extends Model
     const STATUS_ACTIVE   = 'active';
     const STATUS_RESOLVED = 'resolved';
 
+    /** "X% and up" choices for the admin confidence filter (confidence is stored 0-100). */
+    const MIN_CONFIDENCE_OPTIONS = [70, 80, 90];
+
     // ── Why a hazard was resolved ─────────────────────────────────────────────
     const REASON_FIXED      = 'fixed';
     const REASON_NOT_HAZARD = 'not_hazard';
@@ -140,6 +143,12 @@ class HazardLog extends Model
     public function scopeByBarangay(Builder $query, string $barangayCode): Builder
     {
         return $query->where('barangay_code', $barangayCode);
+    }
+
+    /** Scope: confidence of at least this percentage */
+    public function scopeMinConfidence(Builder $query, int $percent): Builder
+    {
+        return $query->where('confidence', '>=', $percent);
     }
 
     /** Scope: only the three physical road hazard types */

@@ -20,7 +20,7 @@ class HazardLogsController extends Controller
 
     public function index(HazardLogFilterRequest $request)
     {
-        $filters = $request->safe()->only(['search', 'type', 'barangay', 'status', 'sort', 'per_page', 'from', 'to']);
+        $filters = $request->safe()->only(['search', 'type', 'barangay', 'status', 'min_confidence', 'sort', 'per_page', 'from', 'to']);
 
         if ($request->input('export') === 'csv') {
             return $this->hazardLogService->toCsvResponse($filters);

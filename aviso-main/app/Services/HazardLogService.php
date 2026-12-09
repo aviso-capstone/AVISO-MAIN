@@ -54,6 +54,10 @@ class HazardLogService
             $query->where('status', $filters['status']);
         }
 
+        if (in_array((int) ($filters['min_confidence'] ?? 0), HazardLog::MIN_CONFIDENCE_OPTIONS, true)) {
+            $query->minConfidence((int) $filters['min_confidence']);
+        }
+
         $query->detectedBetween($filters['from'] ?? null, $filters['to'] ?? null);
 
         return $query;

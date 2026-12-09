@@ -27,6 +27,7 @@ interface PageProps {
         type?: string;
         barangay?: string;
         status?: string;
+        min_confidence?: string;
         from?: string;
         to?: string;
     };

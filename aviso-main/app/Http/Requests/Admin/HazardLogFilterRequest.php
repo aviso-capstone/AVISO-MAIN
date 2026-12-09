@@ -23,6 +23,7 @@ class HazardLogFilterRequest extends FormRequest
             // "all" or a 10-digit PSGC barangay code.
             'barangay' => ['nullable', 'string', 'regex:/^(all|\d{10})$/'],
             'status'   => ['nullable', Rule::in(['all', HazardLog::STATUS_ACTIVE, HazardLog::STATUS_RESOLVED])],
+            'min_confidence' => ['nullable', Rule::in(['all', ...array_map('strval', HazardLog::MIN_CONFIDENCE_OPTIONS)])],
             'sort'     => ['nullable', 'string', 'regex:/^-?(haz_code|type|area|confidence|distance|detected_at|status)$/'],
             'per_page' => ['nullable', 'integer', Rule::in([10, 15, 25, 50])],
             // Calendar days (Philippine time); the same day in both = that whole day.

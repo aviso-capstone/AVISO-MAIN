@@ -45,6 +45,8 @@ interface HazardTableProps {
         type?: string;
         barangay?: string;
         status?: string;
+        /** "X% and up": "70", "80" or "90"; empty or "all" = every hazard. */
+        min_confidence?: string;
         /** Calendar days, yyyy-MM-dd (Philippine days on the server). */
         from?: string;
         to?: string;
@@ -62,7 +64,7 @@ export function HazardTable({
     const [searchQuery, setSearchQuery] = useState(filters.search || "");
 
     const handleFilterChange = (
-        key: "type" | "barangay" | "status",
+        key: "type" | "barangay" | "status" | "min_confidence",
         value: string,
     ) => {
         router.get(
@@ -168,6 +170,21 @@ export function HazardTable({
                             <SelectItem value="all">All Status</SelectItem>
                             <SelectItem value="active">Active</SelectItem>
                             <SelectItem value="resolved">Resolved</SelectItem>
+                        </SelectContent>
+                    </Select>
+
+                    <Select
+                        value={filters.min_confidence || "all"}
+                        onValueChange={(v) => handleFilterChange("min_confidence", v)}
+                    >
+                        <SelectTrigger className="w-[170px] bg-background">
+                            <SelectValue placeholder="All Confidence" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">All Confidence</SelectItem>
+                            <SelectItem value="70">70% and up</SelectItem>
+                            <SelectItem value="80">80% and up</SelectItem>
+                            <SelectItem value="90">90% and up</SelectItem>
                         </SelectContent>
                     </Select>
 
